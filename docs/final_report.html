@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Final Report — AI-Assisted UX Design Support</title>
+  <style>
+    :root { --text:#111; --muted:#555; --bg:#fff; --accent:#3B82F6; }
+    body { font-family: -apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Inter,Arial,sans-serif; color: var(--text); background: var(--bg); margin: 0; }
+    .container { max-width: 900px; margin: 0 auto; padding: 40px 24px; }
+    h1 { font-size: 28px; margin: 0 0 8px; }
+    h2 { font-size: 22px; margin: 28px 0 8px; }
+    h3 { font-size: 18px; margin: 20px 0 6px; }
+    p, li { line-height: 1.6; }
+    .muted { color: var(--muted); }
+    .hr { height: 1px; background: #e5e7eb; margin: 24px 0; }
+    .card { border: 1px solid #e5e7eb; border-radius: 8px; padding: 16px; background: #fff; }
+    .link { color: var(--accent); text-decoration: none; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; background: #f8f9fb; padding: 8px 10px; border-radius: 6px; }
+    .print-note { font-size: 12px; color: var(--muted); }
+    @media print {
+      .print-note, .export-btn { display: none; }
+      .page-break { page-break-before: always; }
+      body { -webkit-print-color-adjust: exact; }
+    }
+    .export-btn { display: inline-block; margin: 8px 0 16px; padding: 8px 12px; border: 1px solid #e5e7eb; border-radius: 6px; background: #fff; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>AI-Assisted UX Design Support for Early-Stage Product Ideation</h1>
+    <p class="muted">Student: Muhammad Hanif Pearlyaradja · Course: Generative AI · Individual Final Project</p>
+    <button class="export-btn" onclick="window.print()">Export to PDF</button>
+    <p class="print-note">Tip: Use your browser's Print dialog and select "Save as PDF". Margins: Default; Scale: 100%.</p>
+
+    <div class="hr"></div>
+
+    <h2>Executive Summary</h2>
+    <p>This project delivers a tool-like web application that transforms product problem statements into structured UX artifacts via AI. It generates Personas, User Journeys, and Feature Ideas, presented in a clean, modern UI with designer controls (edit, regenerate, refine, copy/export). Real LLM providers (OpenAI, Google Gemini) are supported, with a robust mock fallback.</p>
+
+    <h2>Objectives</h2>
+    <ul>
+      <li>Provide a practical ideation assistant mirroring real design tools.</li>
+      <li>Generate structured UX artifacts: Persona, Journey, Feature Ideas.</li>
+      <li>Ensure designer-in-the-loop controls to curate results.</li>
+      <li>Demonstrate prompt engineering and API integration.</li>
+    </ul>
+
+    <div class="hr"></div>
+
+    <h2>System Overview</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Tech Stack</h3>
+        <ul>
+          <li>Frontend: React + Vite + TypeScript, Tailwind CSS</li>
+          <li>Backend: Express proxy (OpenAI/Gemini/mock)</li>
+          <li>Prompts: Structured JSON-oriented templates</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Key Files</h3>
+        <ul>
+          <li><a class="link" href="../vite.config.ts">vite.config.ts</a> — dev proxy</li>
+          <li><a class="link" href="../src/lib/api.ts">src/lib/api.ts</a> — client API</li>
+          <li><a class="link" href="../src/lib/prompts.ts">src/lib/prompts.ts</a> — prompts</li>
+          <li><a class="link" href="../server/index.js">server/index.js</a> — backend</li>
+          <li><a class="link" href="../src/lib/types.ts">src/lib/types.ts</a> — types</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2>UI/UX Design</h2>
+    <p>Clean, modern, tool-like interface with a neutral background and card-based layout. Clear hierarchy optimized for quick ideation workflows.</p>
+    <ul>
+      <li>Landing: intro + CTA (<a class="link" href="../src/components/Landing.tsx">Landing.tsx</a>)</li>
+      <li>Input Panel: problem, target user, design goal (<a class="link" href="../src/components/InputPanel.tsx">InputPanel.tsx</a>)</li>
+      <li>Output Cards: Persona, Journey, Features (<a class="link" href="../src/components/OutputPanel.tsx">OutputPanel.tsx</a>)</li>
+      <li>Designer Controls: Edit mode, Regenerate, Refine, Copy/Export</li>
+    </ul>
+
+    <h2>Features Delivered</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Persona Generator</h3>
+        <p>Outputs name, goals, pain points, behaviors.</p>
+      </div>
+      <div class="card">
+        <h3>User Journey</h3>
+        <p>Steps containing actions, pain points, opportunities.</p>
+      </div>
+      <div class="card">
+        <h3>Feature Ideas</h3>
+        <p>Each with name, description, UX rationale.</p>
+      </div>
+    </div>
+
+    <h2>Prompt Engineering</h2>
+    <p>Prompts strictly request JSON-only output; refined per artifact.</p>
+    <pre class="mono">Persona: { name, goals[], painPoints[], behaviors[] }
+Journey: { steps: [{ actions, painPoints, opportunities }] }
+Features: [{ name, description, rationale }]
+Refine: keep schema; improve clarity and relevance</pre>
+
+    <h2>AI Integration</h2>
+    <ul>
+      <li>Provider auto-select: OpenAI → Gemini → mock fallback.</li>
+      <li>Model normalization for Gemini to ensure v1beta compatibility.</li>
+      <li>Graceful fallback to mock outputs if provider errors.</li>
+    </ul>
+
+    <h2>Sample Outputs</h2>
+    <p>Persona: "Alex, the Time-Strapped Achiever"; Journey: Discover → Onboard → Daily Use → Review; Features: Smart Intake, Focus Blocks, Priority Radar, Weekly Review, Template Library.</p>
+
+    <div class="page-break"></div>
+
+    <h2>Implementation Highlights</h2>
+    <ul>
+      <li>State & flow: <a class="link" href="../src/App.tsx">src/App.tsx</a></li>
+      <li>Editable cards: propagate changes via `setArtifacts`.</li>
+      <li>Export: <a class="link" href="../src/lib/utils.ts">src/lib/utils.ts</a> (copy/export JSON)</li>
+    </ul>
+
+    <h2>Limitations</h2>
+    <ul>
+      <li>LLM outputs require validation; prototype is ideation-focused.</li>
+      <li>Provider capabilities vary; model normalization and fallback used.</li>
+      <li>No persistence; future work includes versioning and collaboration.</li>
+    </ul>
+
+    <h2>Future Work</h2>
+    <ul>
+      <li>Version history + diffing of artifacts</li>
+      <li>Markdown/PDF export with screenshots</li>
+      <li>Team collaboration and comments</li>
+      <li>Guided onboarding and prompts library</li>
+    </ul>
+
+    <h2>Responsible AI</h2>
+    <p>Disclaimer in UI: "AI suggestions are starting points." Encourages designer editing/regeneration to fit real contexts.</p>
+
+    <h2>How to Run</h2>
+    <pre class="mono"># Configure .env (OpenAI or Gemini)
+# Install & run
+yarn || npm install
+npm run dev
+# Frontend at http://localhost:5173 (or printed port)
+# Backend at http://localhost:3001</pre>
+
+    <h2>References</h2>
+    <ul>
+      <li>OpenAI Node SDK, Google Generative AI SDK</li>
+      <li>Project files linked above</li>
+    </ul>
+  </div>
+</body>
+</html>
